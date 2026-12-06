@@ -46,6 +46,11 @@ function main(): void {
   if (written.toString("utf8") !== text) {
     throw new Error("read-back mismatch");
   }
+  // The file must be exactly one line plus a single trailing newline.
+  const decoded = written.toString("utf8");
+  if (!decoded.endsWith("\n") || decoded.slice(0, -1).includes("\n")) {
+    throw new Error("output is not exactly one line plus trailing newline");
+  }
 }
 
 main();
