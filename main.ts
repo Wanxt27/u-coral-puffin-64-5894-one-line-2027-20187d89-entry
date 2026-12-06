@@ -24,6 +24,10 @@ function main(): void {
   if (LINE.trim().length === 0) {
     throw new Error("line is only whitespace");
   }
+  // Single-line guard: the entry must be exactly one line.
+  if (LINE.includes("\n") || LINE.includes("\r")) {
+    throw new Error("line contains a line break");
+  }
 
   const text = LINE + "\n";
 
